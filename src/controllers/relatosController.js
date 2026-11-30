@@ -20,7 +20,7 @@ function realizarPost(req, res) {
 
 function getRelato(req, res) {
 
-    dashModel.getRelato()
+    relatosModel.getRelato()
         .then((result) => {
             res.json(result)
         })

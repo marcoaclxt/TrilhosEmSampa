@@ -8,7 +8,7 @@ router.post("/realizarPost", function (req, res) {
     relatosController.realizarPost(req, res);
 })
 
-router.post("/getRelato", function (req, res) {
+router.get("/getRelato", function (req, res) {
     relatosController.getRelato(req, res);
 })
 

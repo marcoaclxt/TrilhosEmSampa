@@ -13,18 +13,16 @@
 
 <body class="paginaRelatos">
 
-    <!-- Barra lateral -->
     <aside class="barraLateral" aria-label="Área do usuário">
 
         <a class="barraLogo" href="../Home/index.html">
             <img src="../assets/logoMetro.png" alt="Metrô de São Paulo">
         </a>
 
-        <p class="barraLegenda">ÁREA DO USUÁRIO</p>
 
         <nav class="barraMenu" aria-label="Navegação principal">
 
-            <a href="../Dashboard/index.html">
+            <a style="margin-top: 30px;" href="../Dashboard/index.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7" />
                 </svg>
@@ -60,7 +58,6 @@
 
     </aside>
 
-    <!-- Cabeçalho -->
     <header class="relatosCabecalho">
 
         <svg class="relatosMapa" viewBox="0 0 360 170" fill="none" aria-hidden="true">
@@ -92,8 +89,6 @@
     </header>
 
     <main class="relatosConteudo">
-
-        <!-- Área de publicação -->
         <section class="caixaPublicacao" aria-labelledby="tituloPublicacao">
 
             <h2 id="tituloPublicacao">O que aconteceu no seu caminho?</h2>
@@ -120,64 +115,15 @@
 
         </section>
 
-        <!-- Título das postagens -->
         <div class="postagensCabecalho">
             <div>
-                <p class="relatosLegenda">01 / NOSSA COMUNIDADE</p>
-                <h2>Pelos caminhos de São Paulo.</h2>
+                <h2>ACOMPANHE O QUE OS OUTROS ESTÂO FALANDO:</h2>
             </div>
 
             <small>MAIS RECENTES PRIMEIRO</small>
         </div>
 
-        <!-- Substitua os exemplos pelos relatos recebidos da API -->
         <section id="feed" aria-label="Postagens da comunidade">
-
-            <article class="postagem">
-
-                <div class="postagemCabecalho">
-                    <h3 class="postagemNome">Mariana Santos</h3>
-
-                    <time datetime="2026-11-25T09:30:00">
-                        25/11/2026 · 09:30
-                    </time>
-                </div>
-
-                <p class="postagemTexto">Hoje, por volta das 8h, o trem ficou parado por alguns minutos na estação
-                    Paraíso. Houve um aviso de falha operacional e depois seguimos viagem normalmente.</p>
-
-            </article>
-
-            <article class="postagem">
-
-                <div class="postagemCabecalho">
-                    <h3 class="postagemNome">Lucas Oliveira</h3>
-
-                    <time datetime="2026-11-24T18:45:00">
-                        24/11/2026 · 18:45
-                    </time>
-                </div>
-
-                <p class="postagemTexto">Presenciei um roubo de celular na estação Sé no fim da tarde. A pessoa procurou
-                    a equipe de segurança da estação logo depois do ocorrido.</p>
-
-            </article>
-
-            <article class="postagem">
-
-                <div class="postagemCabecalho">
-                    <h3 class="postagemNome">Beatriz Costa</h3>
-
-                    <time datetime="2026-11-24T15:10:00">
-                        24/11/2026 · 15:10
-                    </time>
-                </div>
-
-                <p class="postagemTexto">Uma pessoa caiu na escada da estação Luz hoje à tarde. Os funcionários chegaram
-                    para ajudar e uma parte da passagem ficou temporariamente isolada.</p>
-
-            </article>
-
         </section>
 
     </main>
@@ -216,23 +162,25 @@
         fetch('/relatos/getRelato', { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${resposta}`);
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
                     resposta.reverse();
 
                     for (let i = 0; i < resposta.length; i++) {
+                        console.log(resposta[i])
+
                         feed.innerHTML += `
                         <article class="postagem">
 
                             <div class="postagemCabecalho">
-                                <h3 class="postagemNome">${resposta[i]}</h3>
+                                <h3 class="postagemNome">${resposta[i].autorNome}</h3>
 
-                                <time datetime="2026-11-25T09:30:00">
-                                    25/11/2026 · 09:30
-                                </time>
+                                <p id="pTime">
+                                    ${resposta[i].horario}
+                                </p>
                             </div>
 
-                            <p class="postagemTexto">Hoje, por volta das 8h, o trem ficou parado por alguns minutos na estação
-                                Paraíso. Houve um aviso de falha operacional e depois seguimos viagem normalmente.</p>
+                            <p class="postagemTexto">${resposta[i].mensagem}</p>
 
                     </article>
 

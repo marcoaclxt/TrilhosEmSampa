@@ -349,7 +349,7 @@ body.paginaRelatos {
     overflow-wrap: anywhere;
 }
 
-.postagemCabecalho time {
+.postagemCabecalho #pTime {
     flex-shrink: 0;
 
     color: #687482;

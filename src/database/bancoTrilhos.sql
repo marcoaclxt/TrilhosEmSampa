@@ -62,6 +62,9 @@ CREATE TABLE relato(
 INSERT INTO relato(mensagem, fk_usuario) VALUES
 ("Linha verde parada!", 1);
 
+SELECT r.mensagem, DATE_FORMAT(r.horario, '%d/%m/%Y %H:%i:%s') as horario, u.nome as autorNome FROM relato r
+JOIN usuario u ON r.fk_usuario = u.id;
+
 select * from questionario;
 SELECT 
     nome, 
