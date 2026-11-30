@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* Estrutura da página */
+
+.paginaRelatos,
+.paginaRelatos * {
+    box-sizing: border-box;
+}
+
+body.paginaRelatos {
+    margin: 0;
+    padding: 0 0 0 244px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #f6f4ef;
+    color: #172936;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.paginaRelatos h1,
+.paginaRelatos h2,
+.paginaRelatos h3,
+.paginaRelatos p {
+    margin: 0;
+}
+
+/* Barra lateral */
+
+.barraLateral {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 244px;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #112957;
+    color: #ffffff;
+
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.barraLogo {
+    display: block;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #ffffff24;
+}
+
+.barraLogo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.paginaRelatos .barraLegenda {
+    margin: 32px 12px 18px;
+
+    color: #a8bddf;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.barraMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.barraMenu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 52px;
+    padding: 12px;
+
+    border-left: 3px solid transparent;
+
+    color: #e0e8f8;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.barraMenu a:hover {
+    background-color: #264578;
+}
+
+.barraMenu a[aria-current="page"] {
+    background-color: #234bc1;
+    border-left-color: #aac3ff;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.barraMenu svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.barraRodape {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+/* Cabeçalho azul */
+
+.relatosCabecalho {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px 48px 28px;
+
+    background-color: #234bc1;
+    color: #ffffff;
+}
+
+.relatosCabecalhoTexto {
+    position: relative;
+    z-index: 1;
+}
+
+.relatosLegenda {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1.8px;
+}
+
+.relatosCabecalho h1 {
+    margin: 12px 0 8px;
+
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.relatosSubtitulo {
+    color: #e0e9ff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.relatosMapa {
+    position: absolute;
+    top: 0;
+    right: -10px;
+
+    width: 340px;
+    height: 100%;
+
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Conteúdo */
+
+.relatosConteudo {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 30px 48px 55px;
+
+    flex: 1;
+}
+
+/* Campo para publicar */
+
+.caixaPublicacao {
+    padding: 25px 28px 23px;
+    border-top: 4px solid #234bc1;
+    background-color: #ffffff;
+}
+
+.caixaPublicacao h2,
+.postagensCabecalho h2 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.paginaRelatos .publicacaoDescricao {
+    margin: 8px 0 20px;
+
+    color: #687482;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.caixaPublicacao label {
+    display: block;
+    margin-bottom: 9px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#iptRelato {
+    display: block;
+
+    width: 100%;
+    min-height: 115px;
+    padding: 15px 16px;
+
+    border: 1px solid #d7dfe9;
+    border-radius: 0;
+
+    background-color: #fafbfe;
+    color: #172936;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+#iptRelato::placeholder {
+    color: #8490a0;
+}
+
+#iptRelato:focus {
+    outline: 2px solid #234bc1;
+    outline-offset: 2px;
+}
+
+.publicacaoRodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-top: 16px;
+}
+
+.publicacaoRodape small {
+    color: #687482;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+#btnPublicarRelato {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    padding: 14px 22px;
+    border: none;
+
+    background-color: #234bc1;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+}
+
+#btnPublicarRelato:hover {
+    background-color: #112957;
+}
+
+#btnPublicarRelato span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.paginaRelatos #msgPublicacao {
+    margin-top: 12px;
+    color: #234bc1;
+    font-size: 12px;
+}
+
+#msgPublicacao:empty {
+    display: none;
+}
+
+/* Título da lista */
+
+.postagensCabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin: 32px 0 16px;
+}
+
+.postagensCabecalho .relatosLegenda {
+    margin-bottom: 7px;
+    color: #234bc1;
+    letter-spacing: 1px;
+}
+
+.postagensCabecalho small {
+    color: #687482;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Postagens: somente nome, data e texto */
+
+.postagem {
+    margin-bottom: 13px;
+    padding: 24px 28px;
+
+    border: 1px solid #e4e7ec;
+    background-color: #ffffff;
+}
+
+.postagemCabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.postagemNome {
+    color: #172936;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+.postagemCabecalho time {
+    flex-shrink: 0;
+
+    color: #687482;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: right;
+}
+
+.paginaRelatos .postagemTexto {
+    margin-top: 17px;
+
+    color: #4e5e70;
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Rodapé */
+
+.relatosRodape {
+    padding: 23px 48px;
+
+    background-color: #112957;
+    color: #d5e0f5;
+
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* Navegação pelo teclado */
+
+.barraLateral a:focus-visible,
+#btnPublicarRelato:focus-visible {
+    outline: 3px solid #a9c3ff;
+    outline-offset: 3px;
+}
+
+/* Telas menores */
+
+@media (max-width: 1100px) {
+    body.paginaRelatos {
+        padding-left: 210px;
+    }
+
+    .barraLateral {
+        width: 210px;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .relatosCabecalho,
+    .relatosConteudo,
+    .relatosRodape {
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+
+    .relatosMapa {
+        opacity: 0.2;
+    }
+}
+
+@media (max-width: 750px) {
+    body.paginaRelatos {
+        padding: 0;
+    }
+
+    .barraLateral {
+        position: relative;
+        width: 100%;
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .barraLogo {
+        padding: 0;
+        border: none;
+    }
+
+    .barraLogo img {
+        width: 170px;
+    }
+
+    .barraLegenda {
+        display: none;
+    }
+
+    .barraMenu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .barraMenu a {
+        flex: 1;
+        min-height: 44px;
+        padding: 10px;
+
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .barraMenu svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .barraRodape {
+        margin: 0;
+        padding: 0;
+    }
+
+    .relatosCabecalho {
+        padding: 24px;
+    }
+
+    .relatosCabecalho h1 {
+        font-size: 33px;
+    }
+
+    .relatosSubtitulo {
+        max-width: 300px;
+        font-size: 13px;
+    }
+
+    .relatosMapa {
+        right: -130px;
+    }
+
+    .relatosConteudo {
+        padding: 28px 20px 40px;
+    }
+
+    .caixaPublicacao,
+    .postagem {
+        padding: 20px;
+    }
+
+    .caixaPublicacao h2,
+    .postagensCabecalho h2 {
+        font-size: 24px;
+    }
+
+    .publicacaoRodape {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #btnPublicarRelato {
+        padding: 14px 16px;
+        gap: 15px;
+    }
+
+    .postagensCabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .postagemCabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .postagemCabecalho time {
+        text-align: left;
+    }
+
+    .relatosRodape {
+        padding: 22px 20px;
+    }
+}

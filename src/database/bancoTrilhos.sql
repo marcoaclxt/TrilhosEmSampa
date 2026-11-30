@@ -49,6 +49,19 @@ CREATE TABLE questionario (
     fk_usuario INT,
     FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
 );
+
+CREATE TABLE relato(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    mensagem VARCHAR(1200),
+    horario DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    fk_usuario INT,
+    FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
+);
+
+INSERT INTO relato(mensagem, fk_usuario) VALUES
+("Linha verde parada!", 1);
+
 select * from questionario;
 SELECT 
     nome, 

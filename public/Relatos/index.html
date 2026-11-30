@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrilhosEmSampa | Relatos</title>
+
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="paginaRelatos">
+
+    <!-- Barra lateral -->
+    <aside class="barraLateral" aria-label="Área do usuário">
+
+        <a class="barraLogo" href="../Home/index.html">
+            <img src="../assets/logoMetro.png" alt="Metrô de São Paulo">
+        </a>
+
+        <p class="barraLegenda">ÁREA DO USUÁRIO</p>
+
+        <nav class="barraMenu" aria-label="Navegação principal">
+
+            <a href="../Dashboard/index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7" />
+                </svg>
+                Visão geral
+            </a>
+
+            <a href="../quiz/index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="1" />
+                    <path d="M9 8a3 3 0 0 1 6 0c0 2-3 2-3 4M12 16h.01" />
+                </svg>
+                Quiz dos trilhos
+            </a>
+
+            <a href="./index.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4h16v12H9l-5 4V4Z" />
+                    <path d="M8 8h8M8 12h5" />
+                </svg>
+                Relatos
+            </a>
+
+        </nav>
+
+        <nav class="barraMenu barraRodape" aria-label="Voltar ao site">
+            <a href="../Home/index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 6l-6 6 6 6M4 12h16" />
+                </svg>
+                Voltar ao site
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- Cabeçalho -->
+    <header class="relatosCabecalho">
+
+        <svg class="relatosMapa" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+
+            <g stroke="#a9c2ff" stroke-width="3">
+                <path d="M0 45H160L220 105H360" />
+                <path d="M60 170V110L140 30H360" />
+                <path d="M245 0V170" />
+            </g>
+
+            <g fill="#234bc1" stroke="#c3d3ff" stroke-width="3">
+                <circle cx="125" cy="45" r="6" />
+                <circle cx="245" cy="30" r="6" />
+                <circle cx="245" cy="105" r="6" />
+            </g>
+
+        </svg>
+
+        <div class="relatosCabecalhoTexto">
+            <p class="relatosLegenda">TRILHOSEMSAMPA / COMUNIDADE</p>
+
+            <h1>Relatos da comunidade.</h1>
+
+            <p class="relatosSubtitulo">
+                Um espaço para compartilhar o que acontece nos seus caminhos.
+            </p>
+        </div>
+
+    </header>
+
+    <main class="relatosConteudo">
+
+        <!-- Área de publicação -->
+        <section class="caixaPublicacao" aria-labelledby="tituloPublicacao">
+
+            <h2 id="tituloPublicacao">O que aconteceu no seu caminho?</h2>
+
+            <p class="publicacaoDescricao">
+                Compartilhe um relato de acidente, roubo ou falha no metrô.
+            </p>
+
+            <label for="iptRelato">Seu relato</label>
+
+            <textarea id="iptRelato" name="relato" maxlength="1000"
+                placeholder="Conte o que aconteceu. Se puder, informe a linha, a estação e o horário."></textarea>
+
+            <div class="publicacaoRodape">
+                <small>Escreva um relato de até 1.000 caracteres.</small>
+
+                <button onclick="enviar()" id="btnPublicarRelato" type="button">
+                    PUBLICAR RELATO
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </div>
+
+            <p id="msgPublicacao" role="status"></p>
+
+        </section>
+
+        <!-- Título das postagens -->
+        <div class="postagensCabecalho">
+            <div>
+                <p class="relatosLegenda">01 / NOSSA COMUNIDADE</p>
+                <h2>Pelos caminhos de São Paulo.</h2>
+            </div>
+
+            <small>MAIS RECENTES PRIMEIRO</small>
+        </div>
+
+        <!-- Substitua os exemplos pelos relatos recebidos da API -->
+        <section id="feed" aria-label="Postagens da comunidade">
+
+            <article class="postagem">
+
+                <div class="postagemCabecalho">
+                    <h3 class="postagemNome">Mariana Santos</h3>
+
+                    <time datetime="2026-11-25T09:30:00">
+                        25/11/2026 · 09:30
+                    </time>
+                </div>
+
+                <p class="postagemTexto">Hoje, por volta das 8h, o trem ficou parado por alguns minutos na estação
+                    Paraíso. Houve um aviso de falha operacional e depois seguimos viagem normalmente.</p>
+
+            </article>
+
+            <article class="postagem">
+
+                <div class="postagemCabecalho">
+                    <h3 class="postagemNome">Lucas Oliveira</h3>
+
+                    <time datetime="2026-11-24T18:45:00">
+                        24/11/2026 · 18:45
+                    </time>
+                </div>
+
+                <p class="postagemTexto">Presenciei um roubo de celular na estação Sé no fim da tarde. A pessoa procurou
+                    a equipe de segurança da estação logo depois do ocorrido.</p>
+
+            </article>
+
+            <article class="postagem">
+
+                <div class="postagemCabecalho">
+                    <h3 class="postagemNome">Beatriz Costa</h3>
+
+                    <time datetime="2026-11-24T15:10:00">
+                        24/11/2026 · 15:10
+                    </time>
+                </div>
+
+                <p class="postagemTexto">Uma pessoa caiu na escada da estação Luz hoje à tarde. Os funcionários chegaram
+                    para ajudar e uma parte da passagem ficou temporariamente isolada.</p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="relatosRodape">
+        TrilhosEmSampa. &nbsp; • &nbsp; Projeto individual SPTech
+    </footer>
+
+</body>
+
+</html>
+
+<script>
+
+    window.onload = function () {
+        getRelatos()
+    }
+
+    function enviar() {
+        let mensagem = iptRelato.value
+
+        fetch('/relatos/realizarPost', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                idUsuarioServer: sessionStorage.ID_USUARIO,
+                mensagemServer: mensagem,
+
+            })
+        }).catch(function (erro) {
+            console.log('#ERRO:', erro);
+        });
+    }
+
+    function getRelatos() {
+        fetch('/relatos/getRelato', { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+
+                    for (let i = 0; i < resposta.length; i++) {
+                        feed.innerHTML += `
+                        <article class="postagem">
+
+                            <div class="postagemCabecalho">
+                                <h3 class="postagemNome">${resposta[i]}</h3>
+
+                                <time datetime="2026-11-25T09:30:00">
+                                    25/11/2026 · 09:30
+                                </time>
+                            </div>
+
+                            <p class="postagemTexto">Hoje, por volta das 8h, o trem ficou parado por alguns minutos na estação
+                                Paraíso. Houve um aviso de falha operacional e depois seguimos viagem normalmente.</p>
+
+                    </article>
+
+                        `
+                    }
+
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
+    }
+
+</script>
