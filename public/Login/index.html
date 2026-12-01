@@ -80,6 +80,7 @@
 
 <script>
 
+    // essa função valida as informações preenchidas no login. Caso estiver corretas, aguarda 2s para chamar a função entrar.
     function validarLogin() {
         let inputEmail = iptEmail.value;
         let inputSenha = iptSenha.value;
@@ -94,6 +95,7 @@
         }
     }
 
+    // essa função valida os campos antes de de fato realizar o fetch para buscar as informações, se elas baterem o usuário é logado.
     function entrar() {
 
         var emailVar = iptEmail.value;

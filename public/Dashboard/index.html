@@ -169,6 +169,7 @@
 </html>
 
 <script>
+    // quando a página carregar, carrega também todos os gráficos. Bem como traz os pontos do quiz lá do banco de dados.
     window.onload = function () {
         obterDadosGrafico("linhas")
         obterDadosGrafico("estacoes")
@@ -191,6 +192,8 @@
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
+
+    // pega os pontos do quiz para montar a KPI de acertos no quiz.
     function getQuizPoints() {
         fetch('/dashboard/quiz/getPoints', {
             method: 'POST',
@@ -221,6 +224,7 @@
 
     function obterDadosGrafico(idGrafico) {
 
+        // Para adequar a web-data-viz ao TrilhosEmSampa, precisei tratar cada rota para montar gráficos diferentes.
         let rota = "";
 
         if (idGrafico == "linhas") {
@@ -237,6 +241,7 @@
             clearTimeout(proximaAtualizacao);
         }
 
+        // agora com as rotas já setadas, ele busca os dados lá no banco de dados e enviar para a função plotarGrafico.
         fetch(rota, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
                 response.json().then(function (resposta) {
@@ -288,7 +293,7 @@
         console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
         console.log(resposta)
 
-
+        // aqui a gente inicializa as variaveis para montar as KPIs posteriomente.
         let contFrequenciaEscolhida = 0;
         let contFrequenciaGlobal = 0;
         let contLinhaEscolhida = 0;
@@ -300,10 +305,13 @@
 
             var registro = resposta[i];
 
+            // monta agora de fato as KPIs.
             msgLinhaFavorita.innerHTML = `${sessionStorage.LINHA_FAVORITA}`
 
             msgFrequenciaMetro.innerHTML = `${sessionStorage.FREQUENCIA_USO}`
 
+            // esses IFs complementam a KPI de linha favorita para todas as linhas que o usuário possa escolher.
+            // ele também guarda linha favorita para uso posterior no código.
             if (sessionStorage.LINHA_FAVORITA == 1) {
                 msgLinhaFavorita.innerHTML += ` · AZUL`
                 linhaFav = "Linha 1 - Azul"
@@ -332,7 +340,7 @@
 
 
             if (idGrafico == "linhas") {
-
+                // aqui eu aproveito que ele percorre o vetor do gráfico de linhas favoritas para complementar a KPI da linha favorita, trazendo quantos escolheram a mesma linha favorita que o usuário e a quantidade de usuários que escolheram linhas favoritas
                 contCadastros = contCadastros + registro.quantidade
                 totalLinhaFavorita.innerHTML = `${contCadastros}`
 
@@ -374,7 +382,8 @@
 
                 }
 
-
+                // com as informações já preenchidas anteriormente, ele divide o total de pessoas que escolhera a linha, com todos os usuários 
+                // e depois multiplica por 100 para ter a porcentagem de pessoas que escolheram a mesma linha que o usuário.
                 msgPercent.innerHTML = `${((contFrequenciaEscolhida / contFrequenciaGlobal) * 100).toFixed(2)}%`
 
                 labels.push(registro.frequenciaMetro)
@@ -389,7 +398,7 @@
         if (idGrafico == "frotas" || idGrafico == "frequencia") {
             let maiorQuantidade = 0;
 
-            // Descobre a maior quantidade.
+            // Para poder diferenciar as cores posteriormente, eu percorro todos os itens do vetor para saber qual é a maior quantidade registrada por lá.
             for (let i = 0; i < resposta.length; i++) {
                 if (Number(resposta[i].quantidade) > maiorQuantidade) {
                     maiorQuantidade = Number(resposta[i].quantidade);
@@ -399,7 +408,7 @@
             // Limpa as cores anteriores.
             dados.datasets[0].backgroundColor = [];
 
-            // Define uma cor para cada quantidade.
+            // Agora que eu já sei qual é a maior quantidade, eu seto uma cor diferente para o maior bloco e iguais para os menores blocos.
             for (let i = 0; i < resposta.length; i++) {
                 if (Number(resposta[i].quantidade) == maiorQuantidade) {
                     dados.datasets[0].backgroundColor.push("#234FC1");
@@ -417,12 +426,12 @@
         console.log(dados.datasets)
         console.log('----------------------------------------------')
 
-        // Criando estrutura para plotar gráfico - config
+        // Seta as configs gerais da dashboard
         var config = {
-            type: "bar",
+            type: "bar", // tipo de barra
             data: dados,
             options: {
-                indexAxis: "y",
+                indexAxis: "y", // seta o eixo do gráfico como Y
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
@@ -441,7 +450,8 @@
             }
         };
 
-        if (idGrafico == "frotas" || idGrafico == "frequencia") {
+        if (idGrafico == "frotas" || idGrafico == "frequencia") { 
+            // se o gráfico for o de frotas ou o de frequencia, seta configs diferentes para eles.
             config.type = "pie"
 
             config.options.plugins.legend.display = true
