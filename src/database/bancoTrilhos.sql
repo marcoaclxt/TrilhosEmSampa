@@ -28,34 +28,34 @@ CREATE TABLE estacao (
 
 CREATE TABLE usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
-	nome VARCHAR(50),
-	email VARCHAR(50),
-	senha VARCHAR(50),
+	nome VARCHAR(50) NOT NULL,
+	email VARCHAR(50) NOT NULL,
+	senha VARCHAR(50) NOT NULL,
 	
-	linhaFavorita VARCHAR(45),
-	estacaoFavorita VARCHAR(45),
-	frotaFavorita VARCHAR(45),
-	frequenciaMetro VARCHAR(45),
+	linhaFavorita VARCHAR(45) NOT NULL,
+	estacaoFavorita VARCHAR(45) NOT NULL,
+	frotaFavorita VARCHAR(45) NOT NULL,
+	frequenciaMetro VARCHAR(45) NOT NULL,
 
-	fk_linha INT,
+	fk_linha INT NOT NULL,
 	FOREIGN KEY (fk_linha) REFERENCES linha(id)
 );
 
 CREATE TABLE questionario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
-    pontos INT,
-    dt_questionario DATETIME DEFAULT CURRENT_TIMESTAMP,
+    pontos INT NOT NULL,
+    dt_questionario DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     
-    fk_usuario INT,
+    fk_usuario INT NOT NULL,
     FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
 );
 
 CREATE TABLE relato(
 	id INT PRIMARY KEY AUTO_INCREMENT,
-    mensagem VARCHAR(1200),
-    horario DATETIME DEFAULT CURRENT_TIMESTAMP,
+    mensagem VARCHAR(1200) NOT NULL,
+    horario DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     
-    fk_usuario INT,
+    fk_usuario INT NOT NULL,
     FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
 );
 
