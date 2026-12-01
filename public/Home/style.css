@@ -404,7 +404,7 @@ body {
     display: flex;
     align-items: center;
     color: #fff;
-    background: #233c4b url('../assets/estacaoSumareImg.jpg') center / cover no-repeat;
+    background: #233c4b url('../assets/estacaoLuzImagem.jpeg') center / cover no-repeat;
 }
 .homeWindow::before {
     content: '';
